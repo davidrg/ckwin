@@ -24728,6 +24728,7 @@ vtcsi(void)
                 END_SCREEN_READ_CAPABILITIES
                 */
                 else if ( pn[1] == 2 && !private ) {
+                    vtattrib attr;
                     int x,y,ch,
                     w=VscrnGetWidth(VTERM),
                     h=VscrnGetHeight(VTERM)-(tt_status[VTERM]?1:0),
@@ -24740,7 +24741,8 @@ vtcsi(void)
                     for ( y=ys;y<=ye; y++ ) {
                         for ( x=(y==ys)?xs:0 ; x <= (y==ye?xe:w-1) ; x++ ) {
                             ch = VscrnGetCell( VTERM, x, y, TRUE )->c;
-                            if ( tt_senddata ) {
+                            attr = VscrnGetVtCharAttr(VTERM, x, y);
+                            if ( tt_senddata && !attr.invisible ) {
                                     unsigned char * bytes;
                                 int nbytes;
                                 if ( ck_isunicode() )
