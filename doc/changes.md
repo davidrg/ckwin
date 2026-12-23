@@ -582,6 +582,10 @@ as part of K95 at this time, the default terminal remains VT220 for now.
  - Fixed DECCARA-0 clearing the protected attribute. While the VT520 does this
    too, it's likely a bug as the VT420 doesn't do this and the manuals and 
    STD-070 say nothing about the protected attribute being affected.
+ - Fixed: turning off true italic (`set term attr italic off`) no longer
+   prevents other SGR attributes that render as a font (eg, underline) from 
+   being cleared properly at render time in K95G. This bug was introduced in
+   K95 v2.1.
 
 ## Kermit 95 v3.0 beta 7 - 27 January 2025
 
