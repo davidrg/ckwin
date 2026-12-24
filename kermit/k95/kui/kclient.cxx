@@ -1299,6 +1299,13 @@ void KClient::writeMe()
                 | VT_CHAR_ATTR_DIM
                 ;
 
+            // If these attributes are turned off, they're simulated with colour
+            // rather than a different font as with attributes above.
+            if (!truebold) non_font_attributes |= VT_CHAR_ATTR_BOLD;
+            if (!trueunderline) non_font_attributes |= VT_CHAR_ATTR_UNDERLINE;
+            if (!trueitalic) non_font_attributes |= VT_CHAR_ATTR_ITALIC;
+            if (!truecrossedout) non_font_attributes |= VT_CHAR_ATTR_CROSSEDOUT;
+
             Bool normal = (prevEffect & ~non_font_attributes) == VT_CHAR_ATTR_NORMAL;
             Bool bold = truebold && ((prevEffect & VT_CHAR_ATTR_BOLD) ? TRUE : FALSE);
             Bool underline = trueunderline && ((prevEffect & VT_CHAR_ATTR_UNDERLINE) ? TRUE : FALSE);
