@@ -1194,7 +1194,12 @@ jobs:
           REM to OS/2 yet
           if "${{matrix.os.id}}" == "os2" set CKF_SSH_BACKEND=no
 
-          set 
+          REM These are all set by GHA without a value.
+          set GITHUB_ACTION_REF=
+          set GITHUB_ACTION_REPOSITORY=
+          set GITHUB_BASE_REF=
+          set GITHUB_HEAD_REF=
+          set TAG=
           
           call ${{steps.cfg.outputs.build1}}.bat
           cd ..\k95
