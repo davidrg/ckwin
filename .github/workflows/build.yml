@@ -1193,7 +1193,9 @@ jobs:
           REM Don't build the libssh backend though - that hasn't been ported 
           REM to OS/2 yet
           if "${{matrix.os.id}}" == "os2" set CKF_SSH_BACKEND=no
-        
+
+          set 
+          
           call ${{steps.cfg.outputs.build1}}.bat
           cd ..\k95
           call ${{steps.cfg.outputs.build2}}.bat
